@@ -27,15 +27,9 @@ BASE_DIR = "/data/start/ig-automation"
 # ─────────────────────────────────────────────────────────────────────────────
 USERNAME = "viralltrolls"
 PASSWORD = "viraltrolls@123"
-CAPTION = """ 🇯🇵 Você pisaria no chão e ainda ajudaria a gerar energia?
+CAPTION = """ #🇯🇵 Japan is turning footsteps into electricity! Using piezoelectric tiles, every step you take generates a small amount of energy. Millions of steps together can power LED lights and displays in busy places like Shibuya Station. A brilliant way to create a sustainable and smart city
 
-Em pontos movimentados do Japão, foram instalados pisos inteligentes que convertem o impacto dos passos em eletricidade. Ao caminhar, a pressão exercida ativa um sistema interno capaz de transformar esse movimento em energia.
-
-Em áreas como Shibuya, por onde circula um grande volume de pessoas todos os dias, a tecnologia já foi usada para alimentar iluminação em LED, painéis informativos e sensores.
-
-Uma alternativa criativa que aproveita o fluxo urbano para contribuir com soluções mais sustentáveis nas grandes cidades.
-
-#Japao #Tecnologia #Inovacao #Sustentabilidade #Curiosidade """
+• turning m… """
 
 TO_POST  = os.path.join(BASE_DIR, "to_post")
 POSTED   = os.path.join(BASE_DIR, "posted")

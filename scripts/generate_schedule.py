@@ -21,9 +21,9 @@ SCHEDULE_FILE = os.path.join(BASE_DIR, "schedule.json")
 
 def generate(
     num_posts: int = None,
-    start_hour: int = 10,
-    end_hour: int = 20,
-    min_gap_minutes: int = 25,
+    start_hour: int = 18,
+    end_hour: int = 21,
+    min_gap_minutes: int = 10,
 ):
     now = datetime.now()
     today = now.strftime("%Y-%m-%d")

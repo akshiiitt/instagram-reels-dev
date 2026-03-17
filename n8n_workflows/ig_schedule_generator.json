@@ -1,0 +1,59 @@
+{
+  "name": "IG - 1. Daily Schedule Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "45 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "ig-sched-node-01",
+      "name": "Every Day at 9:45 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5555/generate-schedule",
+        "options": {}
+      },
+      "id": "ig-sched-node-02",
+      "name": "Generate Today's Schedule",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Log the generated schedule to n8n execution history\nconst stdout = $input.first().json.stdout || '';\ntry {\n  const result = JSON.parse(stdout.trim());\n  return [{ json: result }];\n} catch(e) {\n  return [{ json: { status: 'parse_error', raw: stdout } }];\n}"
+      },
+      "id": "ig-sched-node-03",
+      "name": "Log Schedule",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Every Day at 9:45 AM": {
+      "main": [
+        [{ "node": "Generate Today's Schedule", "type": "main", "index": 0 }]
+      ]
+    },
+    "Generate Today's Schedule": {
+      "main": [[{ "node": "Log Schedule", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ig-schedule-generator-v2"
+}

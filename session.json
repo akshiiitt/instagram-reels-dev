@@ -1,38 +1,37 @@
 {
-  "uuids": {
-    "phone_id": "69d60116-677e-41a8-bca1-7719478bbcb7",
-    "uuid": "be310c43-bdb5-42a7-8c62-154abb8617b5",
-    "client_session_id": "0fd53ea5-82a0-4fb3-93d4-a57582277107",
-    "advertising_id": "2f704f47-4883-4b74-83c3-cbb5b1c71947",
-    "android_device_id": "android-5162d344784e8d38",
-    "request_id": "fc3feee3-8dde-4916-84d3-4738442bad05",
-    "tray_session_id": "5415d100-c643-4aea-a5b6-7e06b3f4cb4b"
-  },
-  "mid": "abVKHQABAAEh0zCE6NvIjUZtcC8T",
-  "ig_u_rur": null,
-  "ig_www_claim": null,
-  "authorization_data": {
-    "ds_user_id": "43849895683",
-    "sessionid": "43849895683%3Aa1GWGWBvGaHGCo%3A22%3AAYgQEFgQWvVbwo_ujs4m5Dr1MLtku5qtsQMFRRkEvQ"
-  },
-  "cookies": {},
-  "last_login": 1773488700.7318697,
-  "device_settings": {
-    "android_version": 26,
-    "android_release": "8.0.0",
-    "dpi": "480dpi",
-    "resolution": "1080x1920",
-    "manufacturer": "OnePlus",
-    "device": "devitron",
-    "model": "6T Dev",
-    "cpu": "qcom",
-    "app_version": "385.0.0.47.74",
-    "version_code": "378906843",
-    "bloks_versioning_id": "a8973d49a9cc6a6f65a4997c10216ce2a06f65a517010e64885e92029bb19221"
-  },
-  "user_agent": "Instagram 385.0.0.47.74 Android (26/8.0.0; 480dpi; 1080x1920; OnePlus; 6T Dev; devitron; qcom; en_US; 378906843)",
-  "country": "US",
-  "country_code": 1,
-  "locale": "en_US",
-  "timezone_offset": -14400
+    "uuids": {
+        "phone_id": "a82eb970-4b70-47ef-92cb-df7ceea2d2e9",
+        "uuid": "17c230b1-b2dc-4c99-8590-8993fd0768c6",
+        "client_session_id": "0f639119-62e9-46b1-bee2-06a1c376f964",
+        "advertising_id": "096b7c34-fd41-4a50-8069-6c54c34cdb01",
+        "android_device_id": "android-f35a75779c92cd4e",
+        "request_id": "a6d41a03-9619-49be-9a20-7867d0f249c3",
+        "tray_session_id": "d5e742ca-4435-45b7-9ec8-945b2446e580"
+    },
+    "mid": "abY5ZAABAAGCLN3-CusxvIm4EVww",
+    "ig_u_rur": null,
+    "ig_www_claim": null,
+    "authorization_data": {
+        "ds_user_id": "43849895683",
+        "sessionid": "43849895683%3AmjG1YEw2O41Jae%3A21%3AAYiruBSIQw9DZshPSF7qsLE52M7UWFqAt2lGaNo-Kg"
+    },
+    "cookies": {},
+    "last_login": 1773549956.8434296,
+    "device_settings": {
+        "android_version": 34,
+        "android_release": "14",
+        "dpi": "420dpi",
+        "resolution": "1080x2340",
+        "manufacturer": "samsung",
+        "device": "SM-S921B",
+        "model": "SM-S921B",
+        "cpu": "arm64-v8a",
+        "app_version": "410.0.0.39.119",
+        "version_code": "427313739"
+    },
+    "user_agent": "Instagram 410.0.0.39.119 Android (34/14; 420dpi; 1080x2340; samsung; SM-S921B; SM-S921B; arm64-v8a; en_US; 427313739)",
+    "country": "US",
+    "country_code": 1,
+    "locale": "en_US",
+    "timezone_offset": -14400
 }

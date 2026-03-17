@@ -1,6 +1,14 @@
 # Created by https://www.toptal.com/developers/gitignore/api/python
 # Edit at https://www.toptal.com/developers/gitignore?templates=python
 
+# Instagram automation — sensitive files
+session.json
+schedule.json
+
+# n8n local install and runtime data (all inside project folder)
+node_modules/
+.n8n/
+
 ### Python ###
 # Byte-compiled / optimized / DLL files
 __pycache__/

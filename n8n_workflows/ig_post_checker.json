@@ -1,0 +1,121 @@
+{
+  "name": "IG - 2. Post Checker (Every 5 Min)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "id": "ig-check-node-01",
+      "name": "Every 5 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [100, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5555/should-post-now",
+        "options": {}
+      },
+      "id": "ig-check-node-02",
+      "name": "Check If Should Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [340, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the schedule check result\nconst stdout = $input.first().json.stdout || '';\ntry {\n  const result = JSON.parse(stdout.trim());\n  return [{ json: result }];\n} catch(e) {\n  return [{ json: { should_post: false, reason: 'parse_error', raw: stdout } }];\n}"
+      },
+      "id": "ig-check-node-03",
+      "name": "Parse Schedule Decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [580, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-should-post",
+              "leftValue": "={{ $json.should_post }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "ig-check-node-04",
+      "name": "Should Post Now?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [820, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5555/upload-reel",
+        "options": {}
+      },
+      "id": "ig-check-node-05",
+      "name": "Upload Reel to Instagram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1060, 180]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the upload result from upload_reel.py\n// The script prints log lines then a final JSON line\nconst stdout = $input.first().json.stdout || '';\nconst exitCode = $input.first().json.exitCode;\n\ntry {\n  const lines = stdout.trim().split('\\n');\n  // Find the last line that looks like JSON\n  let jsonLine = '';\n  for (let i = lines.length - 1; i >= 0; i--) {\n    const line = lines[i].trim();\n    if (line.startsWith('{')) {\n      jsonLine = line;\n      break;\n    }\n  }\n  const result = JSON.parse(jsonLine);\n  return [{ json: {\n    status:    result.status,\n    reel_url:  result.reel_url  || '',\n    media_id:  result.media_id  || '',\n    filename:  result.filename  || '',\n    exit_code: exitCode,\n    full_log:  stdout,\n  }}];\n} catch(e) {\n  return [{ json: {\n    status:    'parse_error',\n    exit_code: exitCode,\n    raw:       stdout,\n    error:     e.message,\n  }}];\n}"
+      },
+      "id": "ig-check-node-06",
+      "name": "Parse Upload Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1300, 180]
+    }
+  ],
+  "connections": {
+    "Every 5 Minutes": {
+      "main": [[{ "node": "Check If Should Post", "type": "main", "index": 0 }]]
+    },
+    "Check If Should Post": {
+      "main": [
+        [{ "node": "Parse Schedule Decision", "type": "main", "index": 0 }]
+      ]
+    },
+    "Parse Schedule Decision": {
+      "main": [[{ "node": "Should Post Now?", "type": "main", "index": 0 }]]
+    },
+    "Should Post Now?": {
+      "main": [
+        [{ "node": "Upload Reel to Instagram", "type": "main", "index": 0 }],
+        []
+      ]
+    },
+    "Upload Reel to Instagram": {
+      "main": [[{ "node": "Parse Upload Result", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ig-post-checker-v2"
+}
